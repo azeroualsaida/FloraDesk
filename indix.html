@@ -95,7 +95,7 @@
                 <article
                     class="flex-1 basis-[240px] flex flex-col gap-3 p-6 rounded-2xl bg-gradient-to-br from-[#28613A] to-[#39764A] border border-white/15 text-white">
                     <span class="text-sm text-white/75">Valeur de l'inventaire</span>
-                    <strong  id="Valeur-de-l'inventaire" class="text-3xl font-semibold">18 450 DH</strong>
+                    <strong id="Valeur-de-l'inventaire" class="text-3xl font-semibold">18 450 DH</strong>
                     <small class="text-xs text-white/60">16 285 DH suivis</small>
                 </article>
 
@@ -429,8 +429,7 @@
         </section>
 
 
-        <dialog id="dialog1"
-            class=" m-auto w-full max-w-2xl rounded-2xl p-6 shadow-xl backdrop:bg-black/60">
+        <dialog id="dialog1" class=" m-auto w-full max-w-2xl rounded-2xl p-6 shadow-xl backdrop:bg-black/60">
 
             <div class="mb-6">
                 <h2 class="text-2xl font-bold text-gray-800">Ajouter une plante</h2>
@@ -441,52 +440,74 @@
 
                 <div class="grid grid-cols-2 gap-4">
 
+                      
+                        <label class="block mb-2 text-sm font-medium text-gray-700 hidden ">Nom commun</label>
+                        <input id="input-Id" type="text" placeholder="Ex. Monstera" name="id-plante"
+                            class=" hidden w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    
+
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Nom commun</label>
-                        <input type="text" placeholder="Ex. Monstera"
+                        <input id="input-Name" type="text" placeholder="Ex. Monstera" name="Nom commun"
                             class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Nom scientifique</label>
-                        <input type="text" placeholder="Ex. Monstera deliciosa"
+                        <input id="input-Name-scientifique" type="text" placeholder="Ex. Monstera deliciosa"
+                            name="Nom scientifique"
                             class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Catégorie</label>
-                        <select class="w-full border border-gray-300 rounded-lg p-3">
+                        <select id="input-Name-Catégorie" class="w-full border border-gray-300 rounded-lg p-3"
+                            name="Catégorie">
                             <option value="">Choisir</option>
-                            <option>Plante intérieure</option>
-                            <option>Plante extérieure</option>
-                            <option>Succulente</option>
+                            <option>Aromatique</option>
+                            <option>Plante d'intérieur</option>
+                            <option>Arbre fruitier</option>
+                            <option>Plante ornementale</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Exposition</label>
-                        <select class="w-full border border-gray-300 rounded-lg p-3">
-                            <option value="">Choisir</option>
-                            <option>Ensoleillée</option>
+                        <select id="select-Name-Exposition" class="w-full border border-gray-300 rounded-lg p-3"
+                            name="Exposition">
+                            <option value="">Choisir 🌱</option>
+                            <option>Plein soleil</option>
                             <option>Mi-ombre</option>
                             <option>Ombre</option>
+                            <option>Lumière indirecte</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Quantité en stock</label>
-                        <input type="number" placeholder="0" class="w-full border border-gray-300 rounded-lg p-3">
+                        <input id="input-Quantity-En-Stock" type="number" placeholder="0"
+                            class="w-full border border-gray-300 rounded-lg p-3" name="Quantité en stock">
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Prix unitaire (DH)</label>
-                        <input type="number" placeholder="0.00" class="w-full border border-gray-300 rounded-lg p-3">
+                        <input id="input-Prix-Unitaire" type="number" placeholder="0.00"
+                            class="w-full border border-gray-300 rounded-lg p-3" name="Prix unitaire">
                     </div>
 
+                    <div class="col-span-1">
+                        <label class="block mb-2 text-sm font-medium text-gray-700">watering</label>
+                        <select id="select-Name-watering" class="w-full border border-gray-300 rounded-lg p-3" name="watering">
+                            <option value="">Choisir</option>
+                            <option  value="Faible">Faible</option>
+                            <option value="Modéré">Modéré</option>
+                            <option value="Fréquent">Fréquent</option>
+                            </select>
+                    </div>
                     <div class="col-span-2">
                         <label class="block mb-2 text-sm font-medium text-gray-700">URL image</label>
-                        <input type="url" placeholder="https://exemple.com/image.jpg"
-                            class="w-full border border-gray-300 rounded-lg p-3">
+                        <input id="input-URL-Image" type="url" placeholder="https://exemple.com/image.jpg"
+                            class="w-full border border-gray-300 rounded-lg p-3" name="URL image">
                     </div>
 
                 </div>
@@ -498,7 +519,12 @@
                     </button>
 
                     <button type="submit" id="submit"
-                        class="px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">
+                        class=" px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">
+                        Ajouter la plante
+                    </button>
+
+                      <button type="submit" id="submit-Modifier"
+                        class=" hidden  px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">
                         Ajouter la plante
                     </button>
                 </div>
@@ -508,17 +534,19 @@
         </dialog>
 
         <section id="Weather" class="hidden">
-         </section>
+        </section>
 
     </main>
 
 
     <!-- <script src="./data/plants.json"></script> -->
+     <script src="./js/storage.js"></script>
     <script src="./js/api.js"></script>
     <script src="./js/state.js"></script>
     <script src="./js/render.js"></script>
     <script src="./js/main.js"></script>
     <script src="./js/validation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>
 
 </html>

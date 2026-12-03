@@ -14,6 +14,7 @@ let plantsData = [];
 
         // console.log( json) 
         plantsData = json.plants
+        
         dispalyDashbord()
         // ReferencesTotales.textContent=`${plantsData.length}`
         // affichage(plantsData);
@@ -28,12 +29,7 @@ let plantsData = [];
 
 loadPlants()
 
-// function affichage(plantes){
-//     plantes.forEach(element => {
-//         console.log(element);
-        
-//     });
-// }
+
 
 
 

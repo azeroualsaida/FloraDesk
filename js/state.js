@@ -14,6 +14,7 @@ const StockCritique = document.getElementById("Stock-critique");
 
 
 
+
 //partie displayPlants
 const plantsContainer = document.getElementById("plants-Container");
 const searchInput = document.getElementById("search-input");
@@ -26,6 +27,29 @@ const btnFermer = document.getElementById("btnFermer");
 const btnAnnuler = document.getElementById("btn-Annuler");
 const formPlante = document.getElementById("formPlante");
 const dialog = document.getElementById("dialog1");
+
+
+// CRUD
+const inputName = document.getElementById("input-Name");
+const inputNameScientifique = document.getElementById("input-Name-scientifique");
+const inputNameCategorie = document.getElementById("input-Name-Catégorie");
+const selectNameExposition = document.getElementById("select-Name-Exposition");
+const inputQuantityEnStock = document.getElementById("input-Quantity-En-Stock");
+const inputPrixUnitaire = document.getElementById("input-Prix-Unitaire");
+const selectNameWatering = document.getElementById("select-Name-watering");
+const inputURLImage = document.getElementById("input-URL-Image");
+// const btnsubmit = document.getElementById("submit");
+// const btnsubmit = document.querySelector(".submit");
+
+
+const inputId = document.getElementById("input-Id")
+
+// const btnModifier = document.getElementsByClassName("btn-Modifier");
+
+// const btnModifier = document.querySelectorAll(".btn-Modifier");
+
+
+
 
 // function btnActive(){
 
@@ -56,7 +80,7 @@ btnWeather.addEventListener("click", () => {
 // formulaire 
 
 btnAjoute.addEventListener("click", () => {
-    console.log(btnAjoute.id)
+    // console.log(btnAjoute.id)
     dialog.showModal();
 });
 btnFermer.addEventListener("click", () => {
@@ -67,13 +91,16 @@ btnFermer.addEventListener("click", () => {
 formPlante.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    alert("Plante ajoutée !");
+    ajouterPlant(formPlante.value);
     dialog.close();
+    // alert("Plante ajoutée !");
+    swal.fire("")
+    formPlante.reset();
 });
 
 async function dispalyDashbord() {
     ReferencesTotales.textContent = `${plantsData.length}`
-    let stock = plantsData.reduce((a, b) => a + b.quantity, 0)
+    let stock = plantsData.reduce((a, b) => a + Number(b.quantity), 0)
 
     QuantiteEnStock.textContent = `${stock}`
 
@@ -112,54 +139,54 @@ function renderInventory(plantsData) {
         Template += `
 
 
-     <article id="article-${plant.id}" class="bg-white rounded-2xl border border-[#E5E2D9]
-                        overflow-hidden">
-                    <div class="relative h-52 bg-[#E7EADF]">
-                        <img src="${plant.image}" 
-                            class="w-full h-full object-cover" alt=${plant.name}>
+        <article id="article-${plant.id}" class="bg-white rounded-2xl border border-[#E5E2D9]
+                            overflow-hidden">
+                        <div class="relative h-52 bg-[#E7EADF]">
+                            <img src=${plant.image}
+                                class="w-full h-full object-cover" alt=${plant.name}>
 
-                        <span class="absolute top-3 left-3 bg-[#F8EAE4] text-[#A65D43]
-                             px-3 py-1 rounded-full text-xs">
-                            ${plant.quantity <= 5
+                            <span class="absolute top-3 left-3 bg-[#F8EAE4] text-[#A65D43]
+                                px-3 py-1 rounded-full text-xs">
+                                ${plant.quantity <= 5
                 ? "● Stock critique"
                 : "● Stock disponible"}
-                        </span>
-                        <button  data-id="${plant.id}" class="delet-btn absolute top-3 right-3 "><i data-id="${plant.id}" class="delet-btn w-15 fa-solid fa-trash-can" style="color: rgb(233, 123, 96);"></i></button>
-                    </div>
-
-                    <div class="p-5">
-                        <span class="bg-[#EDF3EC] text-[#55765F] text-xs px-2 py-1 rounded">
-                            ${plant.category}
-                        </span>
-
-                        <h2 class="text-lg font-semibold text-[#29372F] mt-3">
-                            ${plant.name}
-
-                        </h2>
-                        <p class="text-xs text-[#899087]">${plant.scientificName}</p>
-
-                        <div class="grid grid-cols-2 border-y border-[#EAEAE5] py-4 mt-4">
-                            <div>
-                                <p class="text-xs text-[#899087]">En stock</p>
-                                <p class="text-lg font-medium text-[#A65D43]">
-                                    ${plant.quantity} <span class="text-xs">unités</span>
-                                </p>
-                            </div>
-
-                            <div class="border-l pl-4">
-                                <p class="text-xs text-[#899087]">Prix unitaire</p>
-                                <p class="text-lg font-medium">${plant.price}<span class="text-xs">DH</span></p>
-                            </div>
+                            </span>
+                            <button  data-id="${plant.id}" class="delet-btn absolute top-3 right-3 "><i data-id="${plant.id}" class="delet-btn w-15 fa-solid fa-trash-can" style="color: rgb(233, 123, 96);"></i></button>
                         </div>
 
-                        <button data-id="${plant.id}" class=" btn-Modifier w-full mt-4 text-sm text-[#59645D]
-                               hover:text-[#294638]">
-                            <i class="fa-solid fa-pen mr-2"></i>
-                            Modifier la plante
-                        </button>
-                    </div>
-                </article>
-    `
+                        <div class="p-5">
+                            <span class="bg-[#EDF3EC] text-[#55765F] text-xs px-2 py-1 rounded">
+                                ${plant.category}
+                            </span>
+
+                            <h2 class="text-lg font-semibold text-[#29372F] mt-3">
+                                ${plant.name}
+
+                            </h2>
+                            <p class="text-xs text-[#899087]">${plant.scientificName}</p>
+
+                            <div class="grid grid-cols-2 border-y border-[#EAEAE5] py-4 mt-4">
+                                <div>
+                                    <p class="text-xs text-[#899087]">En stock</p>
+                                    <p class="text-lg font-medium text-[#A65D43]">
+                                        ${plant.quantity} <span class="text-xs">unités</span>
+                                    </p>
+                                </div>
+
+                                <div class="border-l pl-4">
+                                    <p class="text-xs text-[#899087]">Prix unitaire</p>
+                                    <p class="text-lg font-medium">${plant.price}<span class="text-xs">DH</span></p>
+                                </div>
+                            </div>
+
+                            <button data-id="${plant.id}" class=" btn-Modifier w-full mt-4 text-sm text-[#59645D]
+                                hover:text-[#294638]">
+                                <i class="fa-solid fa-pen mr-2"></i>
+                                Modifier la plante
+                            </button>
+                        </div>
+                    </article>
+        `
 
     });
     plantsContainer.innerHTML = Template;
@@ -300,22 +327,45 @@ function riDesPlantes(value) {
         plantArray.reverse();
     }
 
-       
+
 
     renderInventory(plantArray)
     console.log(plantArray)
 
 }
 // partie CRUD
+
 plantsContainer.addEventListener("click", (event) => {
     //    console.log(plantsContainer.value);
+    // supprimer
 
     if (event.target.classList.contains("delet-btn")) {
         let id = event.target.dataset.id
         console.log(id);
         DeletPlant(id)
-    }
-})
+    };
+    // modifier
+
+
+    const btn = event.target.closest(".btn-Modifier");
+
+    if (btn) {
+        console.log(btn.dataset.id);
+        dialog.showModal();
+        modifierPlant(btn)
+    };
+
+
+
+    // for(let btn of btnModifier){
+    //     btn.addEventListener("click",()=>{
+    //         console.log(btn.dataset.id)
+    //     })
+});
+
+
+
+
 
 function DeletPlant(id) {
 
@@ -326,5 +376,84 @@ function DeletPlant(id) {
     console.log(plantsData);
 
     renderInventory(plantsData)
+    dispalyDashbord();
+    setPlantsLs()
+
 }
 
+
+
+function ajouterPlant() {
+
+
+    // id : 'plt-'+plantsData.length + 1
+    let AjoutPlant = {
+        id : Date.now,
+        name: inputName.value,
+        scientificName: inputNameScientifique.value,
+        category: inputNameCategorie.value,
+        exposition: selectNameExposition.value,
+        watering: selectNameWatering.value,
+        quantity: inputQuantityEnStock.value,
+        price: inputPrixUnitaire.value,
+        image: inputURLImage.value 
+    };
+
+
+    plantsData.push(AjoutPlant)
+    renderInventory(plantsData)
+    dispalyDashbord()
+    console.log(AjoutPlant)
+    setPlantsLs()
+
+}
+
+
+function modifierPlant(btn) {
+
+
+    let plant = plantsData.find((item) => item.id == btn.dataset.id)
+    console.log(plant);
+
+    inputName.value =plant.name
+    inputNameScientifique.value = plant.scientificName
+    inputNameCategorie.value = plant.category
+    selectNameExposition.value = plant.exposition
+    selectNameWatering.value = plant.watering
+    inputQuantityEnStock.value = plant.quantity
+    inputPrixUnitaire.value = plant.price
+    inputURLImage.value = plant.image
+    inputId.value = plant.id
+
+
+    
+    let objetModifier={
+        id : inputId.value,
+         name: inputName.value,
+        scientificName: inputNameScientifique.value,
+        category: inputNameCategorie.value,
+        exposition: selectNameExposition.value,
+        watering: selectNameWatering.value,
+        quantity: inputQuantityEnStock.value,
+        price: inputPrixUnitaire.value,
+        image: inputURLImage.value 
+    
+    }
+        UpdateEistPlant(objetModifier)
+        renderInventory(plantsData)
+        dispalyDashbord();
+        setPlantsLs()
+}
+
+function UpdateEistPlant(newobjet){
+    
+       let exist = plantsData.find((item)=>item.id==newobjet.id)
+      
+       
+       if(!exist) return
+        console.log(exist);
+        Object.assign(exist , newobjet)
+
+
+       
+}
