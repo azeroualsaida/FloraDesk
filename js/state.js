@@ -1,10 +1,7 @@
 const Dashboard = document.getElementById("Dashboard");
 const Inventory = document.getElementById("Inventory");
-const Weather = document.getElementById("Weather")
+const Weather = document.getElementById("Weather");
 
-// const btnDashboard = document.getElementById("btn-Dashboard");
-// const btnInventory = document.getElementById("btn-Inventory");
-// const btnWeather = document.getElementById("btn-Weather");
 const navButton = document.querySelectorAll(".nav-btn"); 
 
 // dashbord
@@ -14,7 +11,7 @@ const ValeurDeInventaire = document.getElementById("Valeur-de-l'inventaire");
 const StockCritique = document.getElementById("Stock-critique");
 
 //Headers
-const SectionDashbord = document.getElementById("section-inventory");
+const SectionDashbord = document.getElementById("section-dashbord");
 const SectionInventory = document.getElementById("section-inventory");
 const SectionWeather = document.getElementById("section-weather");
 
@@ -26,7 +23,6 @@ const plantsFilter = document.getElementById("plants-filter-category");
 const filterByAll = document.getElementById("filter-by-all");
 
 const btnAjoute = document.getElementById("btn-ajoute");
-// const myDialog = document.getElementById("my-dialog");
 const btnFermer = document.getElementById("btnFermer");
 const btnAnnuler = document.getElementById("btn-Annuler");
 const formPlante = document.getElementById("formPlante");
@@ -45,8 +41,6 @@ const inputPrixUnitaire = document.getElementById("input-Prix-Unitaire");
 const selectNameWatering = document.getElementById("select-Name-watering");
 const inputURLImage = document.getElementById("input-URL-Image");
 const btnsubmit = document.getElementById("submit");
-// const btnsubmit = document.querySelector(".submit");
-
 
 const inputId = document.getElementById("input-Id")
 let currentId = 0;
@@ -60,13 +54,12 @@ let currentId = 0;
         Inventory.classList.toggle("hidden" , target !=="Inventory");
         Weather.classList.toggle("hidden" , target !=="Weather");
 
-        SectionDashbord.classList.toggle("hidden" , target !=="Weather");
-        SectionInventory.classList.toggle("hidden" , target !=="Weather");
+        SectionDashbord.classList.toggle("hidden" , target !=="Dashboard");
+        SectionInventory.classList.toggle("hidden" , target !=="Inventory");
         SectionWeather.classList.toggle("hidden" , target !=="Weather");
     });
 
  })
-
 
 // formulaire 
 

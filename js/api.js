@@ -31,7 +31,7 @@ loadPlants()
 //fetch de la ville
 const GEOCODING_API = "https://geocoding-api.open-meteo.com/v1/search?"
 
-async function getCityFromApi() {
+async function getCoordination() {
 
     try{
 
@@ -42,17 +42,41 @@ async function getCityFromApi() {
             throw new error("htttp error")
         }
         const json = await response.json();
-        city = json
+        console.log(json)
+        if(json.results){
+            const { longitude, latitude } =json.results[0]
+            console.log(longitude, latitude )
+            return { longitude, latitude }
+        }
         console.log(city)
-
-
 
     }catch(error){
 
         console.error("error",error);
     }
 }
-getCityFromApi()
+getCoordination()
+
+
+const WEATHER_API ="https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m"
+
+async function getLongitudeLatitude({ longitude, latitude }){
+
+    console.log(longitude, latitude)
+
+    // const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m`);
+    const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,precipitation,weather_code,wind_speed_10m`);
+
+    if(!response.ok){
+        throw new error("http error");
+    }
+    const data = await response.json()
+    console.log(data)
+}
+
+getCoordination().then((coordinates) => {
+    getLongitudeLatitude(coordinates);
+});
 
 
 
