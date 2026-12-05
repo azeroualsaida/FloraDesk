@@ -533,8 +533,79 @@
 
         </dialog>
 
-        <section id="Weather" class="hidden">
-        </section>
+        
+            <section id="Weather" class="hidden p-8 bg-[#FAFAF7]  ">
+
+            <div class="flex flex-wrap flex-col justify-between items-start gap-1 mb-9">
+
+                <!-- <p class="text-sm text-[#899087] mt-2">
+                    CLIMAT & CULTURES
+                </p> -->
+                <h1 class="text-3xl font-semibold text-[#26352E]">
+                    Météo agricole
+                </h1>
+                <p class="text-sm text-[#899087] mt-2">
+                    Adaptez l’entretien de vos plantes aux conditions climatiques.
+                </p>
+
+            </div>
+            <div
+                class=" flex flex-wrap gap-4 h-[120px] items-center bg-white border  border-[#E5E2D9] rounded-2xl p-2  ">
+
+                <div class=" flex flex-wrap flex-col justify-between items-start p-4 ">
+                    <p class="text-[12px] text-[#899087] mt-2"> LOCALISATION</p>
+                    <h1 class=" text-[20px] font-semibold text-[#26352E]">Consulter une ville</h1>
+                    <p class="text-[12px] text-[#899087] mt-2">Recherchez les conditions météo pour adapter vos soins.
+                    </p>
+                </div>
+                <div
+                    class=" flex-1 min-w-[100px]  h-[50px] border border-[#DCDDD6] rounded-xl px-4 py-3 flex items-center gap-3 gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-[#899087]"></i>
+                    <input id="input-rehcerche-weather" type="text" placeholder="Entre une ville ..."
+                        class=" outline-none text-sm ">
+                </div>
+                <div id="btn-rechercher-Weather"
+                    class=" bg-[#294638] border border-gray-200 rounded-2xl  ml-4 h-[50px] py-2 px-2 ">
+                    <button
+                        class="px-3 py-1 bg-[#294638]  hover:bg-[#365947] transition text-white rounded-xl">Rechercher</button>
+                </div>
+            </div>
+
+            <section class="items-center relative h-90 border rounded-4xl mt-10 shrink-0 overflo  text-white ">
+
+                <img src="./image/image-weather.png" alt="image de weather"
+                    class=" absolute inset-0 w-full h-full object-cover  rounded-4xl ">
+
+                <div class="absolute inset-0 flex flex-row   justify-between  items-center pl-10 mr-10 ml-4">
+                    <div class=" flex flex-col gap-1 justify-star">
+                        <span class=" text-sm font-[#BECBB9]  text-white/75">météo en temps réel</span><br>
+                        <div class="text-sm ">.Youssoufia ,Maroc</div>
+                        <span class="text-6xl font-bold">15°C</span>
+                        <p class="text-sm text-white/75">Partiellement nuageux</p>
+                    </div>
+                    <div class=" flex flex-col">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="flex flex justify-center gap-10 ">
+                        <div class="flex flex-col justify-center gap-2 w-[255px] min-h-[140px] bg-white-1xl backdrop-blur-[8px] border border-white/10
+                     rounded-2xl p-8 text-white">
+                            <i class="fa-solid fa-wind text-xl"></i>
+
+                            <small class="text-white/70">Vitesse du vent</small>
+                            <strong class="text-xl">1 km/h</strong>
+                        </div>
+                        <div class="flex flex-col justify-center  gap-2 w-[255px] min-h-[140px] bg-white-1xl backdrop-blur-[8px] border border-white/10
+                     rounded-2xl p-8 text-white  ">
+                            <i class="fa-solid fa-droplet text-xl"></i>
+                            <small class="">Précipitations</small>
+                            <strong class="">0 mm</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
 
     </main>
 
