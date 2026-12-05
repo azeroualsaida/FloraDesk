@@ -35,16 +35,17 @@ async function getCoordination() {
 
     try{
 
-        const response = await fetch(GEOCODING_API + "name=Rabat&countryCode=MA");
+        const response = await fetch(`${GEOCODING_API}name=${inputRehcercheWeather.value}&countryCode=MA`);
         console.log(response)
     
         if (!response.ok) {
-            throw new error("htttp error")
+            throw new Error("htttp error")
         }
         const json = await response.json();
         console.log(json)
         if(json.results){
-            const { longitude, latitude } =json.results[0]
+            const { longitude, latitude } = json.results[0]
+        
             console.log(longitude, latitude )
             return { longitude, latitude }
         }
@@ -55,31 +56,33 @@ async function getCoordination() {
         console.error("error",error);
     }
 }
-getCoordination()
 
-
-const WEATHER_API ="https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m"
+// const WEATHER_API ="https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m"
 
 async function getLongitudeLatitude({ longitude, latitude }){
 
     console.log(longitude, latitude)
 
-    // const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m`);
     const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,precipitation,weather_code,wind_speed_10m`);
 
     if(!response.ok){
-        throw new error("http error");
+        throw new Error("http error");
     }
     const data = await response.json()
     console.log(data)
+    return data ;
 }
 
+// getCoordination().then((coordinates) => {
+//     getLongitudeLatitude(coordinates);
+// });
+
+
 getCoordination().then((coordinates) => {
-    getLongitudeLatitude(coordinates);
+    return getLongitudeLatitude(coordinates);
+}).then((data) => {
+    displayWeather(data, "Rabat");
 });
-
-
-
 
 
 
