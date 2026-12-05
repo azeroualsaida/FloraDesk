@@ -1,10 +1,8 @@
 const Dashboard = document.getElementById("Dashboard");
 const Inventory = document.getElementById("Inventory");
-const Weather = document.getElementById("Weather")
+const Weather = document.getElementById("Weather");
 
-const btnDashboard = document.getElementById("btn-Dashboard");
-const btnInventory = document.getElementById("btn-Inventory");
-const btnWeather = document.getElementById("btn-Weather");
+const navButton = document.querySelectorAll(".nav-btn"); 
 
 // dashbord
 const ReferencesTotales = document.getElementById("Références-totales");
@@ -12,7 +10,10 @@ const QuantiteEnStock = document.getElementById("Quantité-en-stock");
 const ValeurDeInventaire = document.getElementById("Valeur-de-l'inventaire");
 const StockCritique = document.getElementById("Stock-critique");
 
-
+//Headers
+const SectionDashbord = document.getElementById("section-dashbord");
+const SectionInventory = document.getElementById("section-inventory");
+const SectionWeather = document.getElementById("section-weather");
 
 
 //partie displayPlants
@@ -22,11 +23,12 @@ const plantsFilter = document.getElementById("plants-filter-category");
 const filterByAll = document.getElementById("filter-by-all");
 
 const btnAjoute = document.getElementById("btn-ajoute");
-// const myDialog = document.getElementById("my-dialog");
 const btnFermer = document.getElementById("btnFermer");
 const btnAnnuler = document.getElementById("btn-Annuler");
 const formPlante = document.getElementById("formPlante");
 const dialog = document.getElementById("dialog1");
+const submitModifier = document.getElementById("submit-Modifier");
+const restButton = document.getElementById("rest-button");
 
 
 // CRUD
@@ -38,44 +40,26 @@ const inputQuantityEnStock = document.getElementById("input-Quantity-En-Stock");
 const inputPrixUnitaire = document.getElementById("input-Prix-Unitaire");
 const selectNameWatering = document.getElementById("select-Name-watering");
 const inputURLImage = document.getElementById("input-URL-Image");
-// const btnsubmit = document.getElementById("submit");
-// const btnsubmit = document.querySelector(".submit");
-
+const btnsubmit = document.getElementById("submit");
 
 const inputId = document.getElementById("input-Id")
+let currentId = 0;
 
-// const btnModifier = document.getElementsByClassName("btn-Modifier");
+ navButton.forEach((btn)=>{
+    btn.addEventListener("click",()=>{
 
-// const btnModifier = document.querySelectorAll(".btn-Modifier");
+        const target = btn.dataset.target;
 
+        Dashboard.classList.toggle("hidden" , target !== "Dashboard");
+        Inventory.classList.toggle("hidden" , target !=="Inventory");
+        Weather.classList.toggle("hidden" , target !=="Weather");
 
+        SectionDashbord.classList.toggle("hidden" , target !=="Dashboard");
+        SectionInventory.classList.toggle("hidden" , target !=="Inventory");
+        SectionWeather.classList.toggle("hidden" , target !=="Weather");
+    });
 
-
-// function btnActive(){
-
-btnDashboard.addEventListener("click", () => {
-
-    Dashboard.classList.remove("hidden");
-    Inventory.classList.add("hidden");
-    Weather.classList.add("hidden")
-});
-
-
-btnInventory.addEventListener("click", () => {
-
-    Dashboard.classList.add("hidden");
-    Inventory.classList.remove("hidden");
-    Weather.classList.add("hidden")
-
-});
-
-
-btnWeather.addEventListener("click", () => {
-
-    Dashboard.classList.add("hidden");
-    Inventory.classList.add("hidden");
-    Weather.classList.remove("hidden")
-});
+ })
 
 // formulaire 
 
@@ -333,10 +317,19 @@ function riDesPlantes(value) {
     console.log(plantArray)
 
 }
-// partie CRUD
 
+restButton.addEventListener("click",()=>{
+
+    searchInput.value ="";
+    plantsFilter.value="";
+    filterByAll.value="";
+
+    renderInventory(plantsData)
+
+});
+
+// partie CRUD
 plantsContainer.addEventListener("click", (event) => {
-    //    console.log(plantsContainer.value);
     // supprimer
 
     if (event.target.classList.contains("delet-btn")) {
@@ -345,26 +338,25 @@ plantsContainer.addEventListener("click", (event) => {
         DeletPlant(id)
     };
     // modifier
-
-
     const btn = event.target.closest(".btn-Modifier");
 
     if (btn) {
-        console.log(btn.dataset.id);
+        // console.log(btn.dataset.id);
+        currentId = btn.dataset.id
+        // console.log(currentId)
+
+        submitModifier.classList.remove("hidden")
+        btnsubmit.classList.add("hidden")
         dialog.showModal();
-        modifierPlant(btn)
+        modifierPlant(currentId)
     };
-
-
 
     // for(let btn of btnModifier){
     //     btn.addEventListener("click",()=>{
     //         console.log(btn.dataset.id)
-    //     })
+    //     });
+
 });
-
-
-
 
 
 function DeletPlant(id) {
@@ -377,20 +369,16 @@ function DeletPlant(id) {
 
     renderInventory(plantsData)
     dispalyDashbord();
-    setPlantsLs()
-
+    setPlantsLs();
 }
-
-
 
 function ajouterPlant() {
 
-
     // id : 'plt-'+plantsData.length + 1
     let AjoutPlant = {
-        id : Date.now,
+        // id : Date.now(),
         name: inputName.value,
-        scientificName: inputNameScientifique.value,
+        scientificName : inputNameScientifique.value,
         category: inputNameCategorie.value,
         exposition: selectNameExposition.value,
         watering: selectNameWatering.value,
@@ -399,23 +387,48 @@ function ajouterPlant() {
         image: inputURLImage.value 
     };
 
+  if(!AjoutPlant.name || !AjoutPlant.scientificName || !AjoutPlant.category || !AjoutPlant.exposition || !AjoutPlant.watering || !AjoutPlant.quantity || !AjoutPlant.price || !AjoutPlant.image) return swal.fire("3emeeer 3emerr")
 
     plantsData.push(AjoutPlant)
     renderInventory(plantsData)
     dispalyDashbord()
-    console.log(AjoutPlant)
+    // console.log(AjoutPlant)
     setPlantsLs()
 
 }
 
 
-function modifierPlant(btn) {
+submitModifier.addEventListener("click",()=>{
+// console.log(submitModifier.value);
 
 
-    let plant = plantsData.find((item) => item.id == btn.dataset.id)
-    console.log(plant);
+plantsData.forEach((plant)=>{
+    if(plant.id == currentId){
 
-    inputName.value =plant.name
+        plant.id = inputId.value
+         plant.name = inputName.value
+          plant.scientificName = inputNameScientifique.value
+         plant.category = inputNameCategorie.value
+          plant.exposition = selectNameExposition.value
+          plant.watering = selectNameWatering.value
+          plant.quantity = inputQuantityEnStock.value
+          plant.price = inputPrixUnitaire.value
+          plant.image = inputURLImage.value 
+    }
+});
+modifierPlant(currentId)
+renderInventory(plantsData);
+
+});
+
+function modifierPlant(id) {
+
+     
+    let plant = plantsData.find((item) => item.id == id)
+    console.log(plant); 
+
+
+    inputName.value = plant.name
     inputNameScientifique.value = plant.scientificName
     inputNameCategorie.value = plant.category
     selectNameExposition.value = plant.exposition
@@ -425,35 +438,37 @@ function modifierPlant(btn) {
     inputURLImage.value = plant.image
     inputId.value = plant.id
 
+    
+    // let objetModifier={
+    //     id : inputId.value,
+    //     name: inputName.value,
+    //     scientificName: inputNameScientifique.value,
+    //     category: inputNameCategorie.value,
+    //     exposition: selectNameExposition.value,
+    //     watering: selectNameWatering.value,
+    //     quantity: inputQuantityEnStock.value,
+    //     price: inputPrixUnitaire.value,
+    //     image: inputURLImage.value 
+    
+    // }
+    // console.log((objetModifier));
+    
 
-    
-    let objetModifier={
-        id : inputId.value,
-         name: inputName.value,
-        scientificName: inputNameScientifique.value,
-        category: inputNameCategorie.value,
-        exposition: selectNameExposition.value,
-        watering: selectNameWatering.value,
-        quantity: inputQuantityEnStock.value,
-        price: inputPrixUnitaire.value,
-        image: inputURLImage.value 
-    
-    }
-        UpdateEistPlant(objetModifier)
-        renderInventory(plantsData)
-        dispalyDashbord();
-        setPlantsLs()
+        // UpdateEistPlant(objetModifier)
+        // renderInventory(plantsData)
+        // dispalyDashbord();
+        // setPlantsLs()
 }
 
-function UpdateEistPlant(newobjet){
+// function UpdateEistPlant(newobjet){
     
-       let exist = plantsData.find((item)=>item.id==newobjet.id)
+//        let exist = plantsData.find((item)=>item.id==newobjet.id)
       
        
-       if(!exist) return
-        console.log(exist);
-        Object.assign(exist , newobjet)
+//        if(!exist) return
+//         // console.log(exist);
+//         Object.assign(exist , newobjet)
 
 
        
-}
+// }
