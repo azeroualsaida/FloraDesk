@@ -58,8 +58,7 @@ let currentId = 0;
         SectionInventory.classList.toggle("hidden" , target !=="Inventory");
         SectionWeather.classList.toggle("hidden" , target !=="Weather");
     });
-
- })
+ });
 
 // formulaire 
 

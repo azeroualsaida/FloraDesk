@@ -29,25 +29,24 @@ async function loadPlants() {
 loadPlants()
 
 //fetch de la ville
-const GEOCODING_API = "https://geocoding-api.open-meteo.com/v1/search?"
+// const GEOCODING_API = "https://geocoding-api.open-meteo.com/v1/search?"
 
 async function getCoordination() {
 
     try{
 
-        const response = await fetch(`${GEOCODING_API}name=${inputRehcercheWeather.value}&countryCode=MA`);
-        console.log(response)
+         const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${inputRehcercheWeather.value}`)
+        // console.log(response)
     
         if (!response.ok) {
-            throw new Error("htttp error")
+            throw new error("htttp error")
         }
         const json = await response.json();
-        console.log(json)
+        console.log(json.results);
         if(json.results){
-            const { longitude, latitude } = json.results[0]
-        
+            const { latitude, longitude } =json.results[0]
             console.log(longitude, latitude )
-            return { longitude, latitude }
+            return { latitude ,longitude}
         }
         console.log(city)
 
@@ -57,12 +56,13 @@ async function getCoordination() {
     }
 }
 
-// const WEATHER_API ="https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m"
+const WEATHER_API ="https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m"
 
-async function getLongitudeLatitude({ longitude, latitude }){
+async function getLongitudeLatitude({ latitude , longitude }){
 
-    console.log(longitude, latitude)
+    console.log(latitude ,longitude)
 
+    // const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m`);
     const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,precipitation,weather_code,wind_speed_10m`);
 
     if(!response.ok){
@@ -73,16 +73,13 @@ async function getLongitudeLatitude({ longitude, latitude }){
     return data ;
 }
 
+
+
 // getCoordination().then((coordinates) => {
-//     getLongitudeLatitude(coordinates);
+//     return getLongitudeLatitude(coordinates);
+// }).then((data) => {
+//     displayWeather(data, "Rabat");
 // });
-
-
-getCoordination().then((coordinates) => {
-    return getLongitudeLatitude(coordinates);
-}).then((data) => {
-    displayWeather(data, "Rabat");
-});
 
 
 

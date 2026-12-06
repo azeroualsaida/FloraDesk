@@ -10,9 +10,20 @@ const weatherAffichageContainer = document.getElementById("weather-affichage-Con
 
 
 
-inputRehcercheWeather.addEventListener("input", () => {
+btnRechercherWeather.addEventListener("click", () => {
 
-    console.log(inputRehcercheWeather.value);
+    // getCoordination(inputRehcercheWeather.value)
+    // console.log(inputRehcercheWeather.value);
+    // displayWeather();
+      getCoordination(inputRehcercheWeather.value).then((coordinates) => {
+
+        return getLongitudeLatitude(coordinates);
+
+    }).then((data) => {
+
+        displayWeather(data, inputRehcercheWeather.value);
+
+    });
     
 });
 
@@ -26,7 +37,6 @@ function displayWeather(data, city) {
     const divContainer = document.createElement("div");
 
     divContainer.className = " weather-result absolute inset-0 flex flex-row   justify-between  items-center pl-10 mr-10 ml-4";
-
     const cityNameContainer = document.createElement("div");
     cityNameContainer.className = "flex flex-col gap-1 justify-star";
 
@@ -91,10 +101,10 @@ function displayWeather(data, city) {
     divContainer.appendChild(divBlur);
 
     weatherAffichageContainer.appendChild(divContainer)
-        ;
+    
 }
 
-displayWeather();
+
 
 
 
