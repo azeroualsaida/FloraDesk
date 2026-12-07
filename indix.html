@@ -32,6 +32,7 @@
         class="relative max-w-[calc(100%-3rem)] mx-auto  mt-4 w-full h-95 overflow-hidden rounded-4xl text-white shrink-0  pl-30 pr-6 py-1">
 
         // section dashbord
+
         <section id="section-dashbord" class="  border border-black rounded-xl ">
             <img src="./image/image-invotory.jpg" alt="this is an image of nature"
                 class="absolute inset-0 w-full h-full object-cover animate-slow-zoom ">
@@ -78,7 +79,7 @@
 
                         <h1 class="text-3xl font-old text-white ">FloraDesk.</h1>
                     </div>
-                    <button id="btn-ajout"
+                    <button id="btn-ajout "
                         class="border w-40 h-10 rounded-4xl mr-6 hover:bg-white-200  hover:bg-[#365947] transition"><i
                             class="fa-solid fa-plus"></i>
                         Add plant</button>
@@ -496,14 +497,14 @@
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Nom commun</label>
                         <input id="input-Name" type="text" placeholder="Ex. Monstera" name="Nom commun"
-                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500" required>
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Nom scientifique</label>
                         <input id="input-Name-scientifique" type="text" placeholder="Ex. Monstera deliciosa"
                             name="Nom scientifique"
-                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500" required>
                     </div>
 
                     <div>
@@ -533,7 +534,7 @@
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Quantité en stock</label>
                         <input id="input-Quantity-En-Stock" type="number" placeholder="0"
-                            class="w-full border border-gray-300 rounded-lg p-3" name="Quantité en stock">
+                            class="w-full border border-gray-300 rounded-lg p-3" name="Quantité en stock" required>
                     </div>
 
                     <div>
@@ -582,8 +583,8 @@
         </dialog>
 
 
-        
-            <section  id="Weather" class="hidden p-8 bg-[#FAFAF7]  ">
+
+        <section id="Weather" class="hidden p-8 bg-[#FAFAF7]  ">
 
             <div class="flex flex-wrap flex-col justify-between items-start gap-1 mb-9">
 
@@ -620,7 +621,8 @@
                 </div>
             </div>
 
-            <section id="weather-affichage-Container" class="items-center relative h-90 border rounded-4xl mt-10 shrink-0 overflo  text-white ">
+            <section id="weather-affichage-Container"
+                class="items-center relative h-90 border rounded-4xl mt-10 shrink-0 overflo  text-white ">
 
                 <img src="./image/image-weather.png" alt="image de weather"
                     class=" absolute inset-0 w-full h-full object-cover  rounded-4xl ">
@@ -651,6 +653,12 @@
                         </div>
                     </div>
                 </div> -->
+                <div class="col-span-full flex flex-col items-center jystify-center  bg-[#F8F7F1] ">
+                    <i class="fa-solid fa-seedling text-4xl text-[#55765F]"></i>
+
+                    <h2 class=" text-xl fa-semibold mt-4"> Aucune plante trouvée</h2>
+                    <p class="text-gray-500 mt-2"> Votre inventaire est actuellement vide.</p>
+                </div>
 
             </section>
     </main>

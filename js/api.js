@@ -6,7 +6,7 @@ async function loadPlants() {
         const response = await fetch("data/plants.json");
 
         if (!response.ok) {
-            throw new error('http error ');
+            throw new Error('http error ');
         }
 
         const json = await response.json();
@@ -24,7 +24,18 @@ async function loadPlants() {
     }
     catch (error) {
         console.error("error", error);
-    }
+
+         plantsContainer.innerHTML = `
+         
+            <div class="col-span-full flex flex-col items-center justify-center rounded-2xl p-12 text-center bg-[#F8F7F1]">
+                <i class="fa-solid fa-triangle-exclamation text-4xl text-[#C87962]"></i>
+                <h2 class="text-xl font-semibold mt-4">Erreur de chargement</h2>
+                <p class="text-gray-500 mt-2">
+                    Impossible de charger les données. Veuillez réessayer.
+                </p>
+            </div>
+        `;
+    };
 }
 loadPlants()
 
@@ -53,6 +64,16 @@ async function getCoordination() {
     }catch(error){
 
         console.error("error",error);
+
+         weatherAffichageContainer.innerHTML = `
+            <div class="col-span-full flex flex-col items-center justify-center rounded-2xl p-12 text-center bg-[#F8F7F1]">
+                <i class="fa-solid fa-triangle-exclamation text-4xl text-[#C87962]"></i>
+                <h2 class="text-xl font-semibold mt-4">Erreur de chargement</h2>
+                <p class="text-gray-500 mt-2">
+                    Impossible de charger les données. Veuillez réessayer.
+                </p>
+            </div>
+        `;
     }
 }
 
@@ -73,13 +94,6 @@ async function getLongitudeLatitude({ latitude , longitude }){
     return data ;
 }
 
-
-
-// getCoordination().then((coordinates) => {
-//     return getLongitudeLatitude(coordinates);
-// }).then((data) => {
-//     displayWeather(data, "Rabat");
-// });
 
 
 

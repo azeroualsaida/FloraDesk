@@ -2,7 +2,7 @@ const Dashboard = document.getElementById("Dashboard");
 const Inventory = document.getElementById("Inventory");
 const Weather = document.getElementById("Weather");
 
-const navButton = document.querySelectorAll(".nav-btn"); 
+const navButton = document.querySelectorAll(".nav-btn");
 
 // dashbord
 const ReferencesTotales = document.getElementById("Références-totales");
@@ -45,39 +45,66 @@ const btnsubmit = document.getElementById("submit");
 const inputId = document.getElementById("input-Id")
 let currentId = 0;
 
- navButton.forEach((btn)=>{
-    btn.addEventListener("click",()=>{
+// regex 
+const nameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
+const priceRegex = /^\d+(\.\d{1,2})?$/;
+const scientificNameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,80}$/;
+const commonNameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
+
+
+navButton.forEach((btn) => {
+    btn.addEventListener("click", () => {
 
         const target = btn.dataset.target;
 
-        Dashboard.classList.toggle("hidden" , target !== "Dashboard");
-        Inventory.classList.toggle("hidden" , target !=="Inventory");
-        Weather.classList.toggle("hidden" , target !=="Weather");
+        Dashboard.classList.toggle("hidden", target !== "Dashboard");
+        Inventory.classList.toggle("hidden", target !== "Inventory");
+        Weather.classList.toggle("hidden", target !== "Weather");
 
-        SectionDashbord.classList.toggle("hidden" , target !=="Dashboard");
-        SectionInventory.classList.toggle("hidden" , target !=="Inventory");
-        SectionWeather.classList.toggle("hidden" , target !=="Weather");
+        SectionDashbord.classList.toggle("hidden", target !== "Dashboard");
+        SectionInventory.classList.toggle("hidden", target !== "Inventory");
+        SectionWeather.classList.toggle("hidden", target !== "Weather");
     });
- });
+});
 
 // formulaire 
 
 btnAjoute.addEventListener("click", () => {
     // console.log(btnAjoute.id)
+    btnsubmit.classList.remove("hidden");
+    submitModifier.classList.add("hidden");
+    formPlante.reset()
     dialog.showModal();
 });
+
 btnFermer.addEventListener("click", () => {
     dialog.close();
 });
 
 
-formPlante.addEventListener("submit", function (event) {
+formPlante.addEventListener("submit", (event) => {
+
     event.preventDefault();
 
-    ajouterPlant(formPlante.value);
+    // ajouterPlant(formPlante.value);
+    if (!valifdationTotal()) {
+       
+        return
+    }
+    ajouterPlant()
     dialog.close();
     // alert("Plante ajoutée !");
-    swal.fire("")
+    // swal.fire("Plante ajoutée !")
+
+    Swal.fire({
+        title: 'Plante ajoutée !',
+        text: 'Votre nouvelle plante a été enregistrée avec succès.',
+        icon: 'success',
+        confirmButtonText: 'Super !',
+        confirmButtonColor: '#28a745', // Loun khder dyal l-plantes
+        timer: 2000, // Kat-tsedd rasha men b3d 3 secondes (optionnel)
+        timerProgressBar: true
+    });
     formPlante.reset();
 });
 
@@ -106,16 +133,23 @@ async function dispalyDashbord() {
 
 function renderInventory(plantsData) {
 
-    // if (plantsData.length === 0) {
-
-    //     plantsContainer.innerHTML = `
-
-
-    //     `
-    // }
-
     plantsContainer.innerHTML = "";
     let Template = "";
+
+    if (plantsData.length === 0) {
+
+        plantsContainer.innerHTML = `
+
+          <div class="col-span-full flex flex-col items-center justify-center rounded-2xl p-12 text-center bg-[#F8F7F1] ">
+                    <i class="fa-solid fa-seedling text-4xl text-[#55765F]"></i>
+
+                    <h2 class=" text-xl fa-semibold mt-4"> Aucune plante trouvée</h2>
+                    <p class="text-gray-500 mt-2"> Votre inventaire est actuellement vide.</p>
+                </div>
+        
+        `;
+        return;
+    };
     plantsData.forEach((plant) => {
 
 
@@ -169,13 +203,18 @@ function renderInventory(plantsData) {
                             </button>
                         </div>
                     </article>
-        `
 
+                    `
     });
     plantsContainer.innerHTML = Template;
-}
-renderInventory(plantsData)
 
+    plantsData.forEach(plant => {
+        creationDeButton(plant);
+
+    });
+};
+
+renderInventory(plantsData);
 
 
 searchInput.addEventListener("input", () => {
@@ -200,7 +239,6 @@ function searchInputplante(search) {
     renderInventory(stock)
 
 }
-
 function displayCategories() {
 
     const option0 = document.createElement("option")
@@ -232,6 +270,11 @@ function displayCategories() {
     option5.value = "Plante ornementale";
     option5.textContent = "Plante ornementale"
     plantsFilter.appendChild(option5);
+
+    // const option6 = document.createElement("option")
+    // option6.value = "Plante ";
+    // option6.textContent = "Plante ornementale"
+    // plantsFilter.appendChild(option5);
 }
 
 plantsFilter.addEventListener("change", () => {
@@ -255,6 +298,12 @@ function filtreDeCategorie(value) {
 
 function creationDeTri() {
 
+
+    const option0 = document.createElement("option");
+    option0.value = "";
+    option0.textContent = "All ";
+    filterByAll.appendChild(option0)
+
     const option1 = document.createElement("option");
     option1.value = "az";
     option1.textContent = "Nom A-Z";
@@ -274,8 +323,20 @@ function creationDeTri() {
     option4.value = "Prixdécroissant";
     option4.textContent = "Prix décroissant";
     filterByAll.appendChild(option4)
+
+    const option5 = document.createElement("option");
+    option5.value = "stockcroissant";
+    option5.textContent = "Stock croissant";
+    filterByAll.appendChild(option5);
+
+    const option6 = document.createElement("option");
+    option6.value = "stockdécroissant";
+    option6.textContent = "Stock décroissant";
+    filterByAll.appendChild(option6)
+
+
 }
-creationDeTri()
+creationDeTri();
 
 filterByAll.addEventListener("change", () => {
 
@@ -294,47 +355,73 @@ function riDesPlantes(value) {
             return a.name.localeCompare(b.name)
 
         });
-    }
+    };
+
     if (value == "za") {
         plantArray.sort((a, b) => {
             return b.name.localeCompare(a.name)
         });
-    }
+    };
+
     if (value == "Prixcroissant") {
         plantArray.sort((a, b) => {
             return a.price - b.price
         });
-    }
+    };
+
     if (value == "Prixdécroissant") {
         plantArray.sort((a, b) => a.price - b.price)
         plantArray.reverse();
+    };
+
+
+    if (value == "stockcroissant") {
+        plantArray.sort((a, b) => {
+            return a.quantity - b.quantity
+        });
+    };
+    if (value == "stockdécroissant") {
+        plantArray.sort((a, b) => {
+            return b.quantity - a.quantity
+        })
     }
-
-
 
     renderInventory(plantArray)
     console.log(plantArray)
 
 }
 
-restButton.addEventListener("click",()=>{
+restButton.addEventListener("click", () => {
 
-    searchInput.value ="";
-    plantsFilter.value="";
-    filterByAll.value="";
+    searchInput.value = "";
+    plantsFilter.value = "";
+    filterByAll.value = "";
 
     renderInventory(plantsData)
 
 });
 
+
 // partie CRUD
 plantsContainer.addEventListener("click", (event) => {
-    // supprimer
 
+    // supprimer
     if (event.target.classList.contains("delet-btn")) {
         let id = event.target.dataset.id
         console.log(id);
-        DeletPlant(id)
+
+
+        Swal.fire({
+            title: "Supprimer?",
+            showCancelButton: true,
+            confirmButtonText: "Oui"
+        }).then(function (result) {
+            if (result.isConfirmed) {
+                DeletPlant(id)
+
+            }
+        });
+
     };
     // modifier
     const btn = event.target.closest(".btn-Modifier");
@@ -348,13 +435,16 @@ plantsContainer.addEventListener("click", (event) => {
         btnsubmit.classList.add("hidden")
         dialog.showModal();
         modifierPlant(currentId)
+
+        Swal.fire({
+            title: 'Plante modifiée !',
+            text: 'Les informations de la plante ont été mises à jour.',
+            icon: 'success',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#3085d6'
+        });
+
     };
-
-    // for(let btn of btnModifier){
-    //     btn.addEventListener("click",()=>{
-    //         console.log(btn.dataset.id)
-    //     });
-
 });
 
 
@@ -373,20 +463,27 @@ function DeletPlant(id) {
 
 function ajouterPlant() {
 
-    // id : 'plt-'+plantsData.length + 1
+
     let AjoutPlant = {
-        // id : Date.now(),
+        id : Date.now(),
         name: inputName.value,
-        scientificName : inputNameScientifique.value,
+        scientificName: inputNameScientifique.value,
         category: inputNameCategorie.value,
         exposition: selectNameExposition.value,
         watering: selectNameWatering.value,
         quantity: inputQuantityEnStock.value,
         price: inputPrixUnitaire.value,
-        image: inputURLImage.value 
+        image: inputURLImage.value
     };
 
-  if(!AjoutPlant.name || !AjoutPlant.scientificName || !AjoutPlant.category || !AjoutPlant.exposition || !AjoutPlant.watering || !AjoutPlant.quantity || !AjoutPlant.price || !AjoutPlant.image) return swal.fire("3emeeer 3emerr")
+    if (!AjoutPlant.name ||
+        !AjoutPlant.scientificName ||
+        !AjoutPlant.category ||
+        !AjoutPlant.exposition || !AjoutPlant.watering ||
+        !AjoutPlant.quantity ||
+        !AjoutPlant.price ||
+        !AjoutPlant.image)
+        return swal.fire("3emeeer 3emerr");
 
     plantsData.push(AjoutPlant)
     renderInventory(plantsData)
@@ -397,34 +494,67 @@ function ajouterPlant() {
 }
 
 
-submitModifier.addEventListener("click",()=>{
-// console.log(submitModifier.value);
+// function regexValid(regex, element) {
+//     let valid = regex.test(element.value)
+//     element.classList.toggle("border-red-500", !valid)
+//     return valid;
+// }
+// function valifdationTotal() {
+//     let validation = [
+//         regexValid(priceRegex, inputPrixUnitaire),
+//         regexValid(nameRegex, inputName),
+//         regexValid(scientificNameRegex, inputNameScientifique),
+//     ]
+//     let result = validation.every(v => v)
+//     return result;
+
+// }
+
+function regexvalidation(regex, element ){
+    let valider = regex.text(element.value)
+    element.classList.toggle("border-red-500" ,!valider)
+    console.log(valider)
+    return valider
+}
+function validationRegextionTotal(){
+    let tabValidation = [
+        regexvalidation(, element )
+        regexvalidation(regex, element )
+        regexvalidation(regex, element )
+    ]
+}
 
 
-plantsData.forEach((plant)=>{
-    if(plant.id == currentId){
 
-        plant.id = inputId.value
-         plant.name = inputName.value
-          plant.scientificName = inputNameScientifique.value
-         plant.category = inputNameCategorie.value
-          plant.exposition = selectNameExposition.value
-          plant.watering = selectNameWatering.value
-          plant.quantity = inputQuantityEnStock.value
-          plant.price = inputPrixUnitaire.value
-          plant.image = inputURLImage.value 
-    }
-});
-modifierPlant(currentId)
-renderInventory(plantsData);
+submitModifier.addEventListener("click", () => {
+    // console.log(submitModifier.value);
+
+
+    plantsData.forEach((plant) => {
+
+        if (plant.id == currentId) {
+
+            plant.id = inputId.value
+            plant.name = inputName.value
+            plant.scientificName = inputNameScientifique.value
+            plant.category = inputNameCategorie.value
+            plant.exposition = selectNameExposition.value
+            plant.watering = selectNameWatering.value
+            plant.quantity = inputQuantityEnStock.value
+            plant.price = inputPrixUnitaire.value
+            plant.image = inputURLImage.value
+        }
+    });
+    modifierPlant(currentId)
+    renderInventory(plantsData);
 
 });
 
 function modifierPlant(id) {
 
-     
+
     let plant = plantsData.find((item) => item.id == id)
-    console.log(plant); 
+    console.log(plant);
 
 
     inputName.value = plant.name
@@ -437,37 +567,4 @@ function modifierPlant(id) {
     inputURLImage.value = plant.image
     inputId.value = plant.id
 
-    
-    // let objetModifier={
-    //     id : inputId.value,
-    //     name: inputName.value,
-    //     scientificName: inputNameScientifique.value,
-    //     category: inputNameCategorie.value,
-    //     exposition: selectNameExposition.value,
-    //     watering: selectNameWatering.value,
-    //     quantity: inputQuantityEnStock.value,
-    //     price: inputPrixUnitaire.value,
-    //     image: inputURLImage.value 
-    
-    // }
-    // console.log((objetModifier));
-    
-
-        // UpdateEistPlant(objetModifier)
-        // renderInventory(plantsData)
-        // dispalyDashbord();
-        // setPlantsLs()
 }
-
-// function UpdateEistPlant(newobjet){
-    
-//        let exist = plantsData.find((item)=>item.id==newobjet.id)
-      
-       
-//        if(!exist) return
-//         // console.log(exist);
-//         Object.assign(exist , newobjet)
-
-
-       
-// }
