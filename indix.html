@@ -9,6 +9,7 @@
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style type="text/tailwindcss">
+
         @theme {
         --animate-slow-zoom: slow-zoom 15s ease-in-out infinite alternate;
 
@@ -28,20 +29,13 @@
 
 <body class="pl-8 pr-8">
     <header
-        class="relative max-w-[calc(100%-3rem)] mx-auto  mt-4 w-full  h-95 overflow-hidden rounded-4xl text-white shrink-0  pl-30 pr-6 py-1">
+        class="relative max-w-[calc(100%-3rem)] mx-auto  mt-4 w-full h-95 overflow-hidden rounded-4xl text-white shrink-0  pl-30 pr-6 py-1">
 
+        // section dashbord
 
-        <section class="border border-black rounded-xl">
-            <img src="./image/kendal-hnysCJrPpkc-unsplash.jpg" alt=""
+        <section id="section-dashbord" class="  border border-black rounded-xl ">
+            <img src="./image/image-invotory.jpg" alt="this is an image of nature"
                 class="absolute inset-0 w-full h-full object-cover animate-slow-zoom ">
-
-            <!-- <section id="red1">
-            <div class="h-96 w-full overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2000&q=90"
-                    alt="Nature landscape" class="h-full w-full object-cover animate-slow-zoom">
-            </div>
-        </section> -->
-
 
             <div class="absolute inset-0 flex flex-col justify-evenly pl-10  ">
                 <div class="flex justify-between pl-15 pr-15">
@@ -64,20 +58,97 @@
                 </div>
                 <div
                     class="mr-10 flex justify-center [&>button]:w-[30%] flex gap-4 [&>button]:px-6 [&>button]:py-2 [&>button]:rounded-full [&>button]:border [&>button]:border-white [&>button]:text-white [&>button]:hover:bg-white/20">
-                    <button id="btn-Dashboard"></a>Dashboard</button>
-                    <button id="btn-Inventory">Inventory</button>
-                    <button id="btn-Weather">Weather</button>
+                    <button type="button" class="nav-btn" data-target="Dashboard"></a>Dashboard</button>
+                    <button type="button" class="nav-btn" data-target="Inventory">Inventory</button>
+                    <button type="button" class="nav-btn" data-target="Weather">Weather</button>
+                </div>
+            </div>
+        </section>
+
+        // section invontry
+        <section id="section-inventory" class=" border border-black rounded-xl hidden">
+            <img src="./image/kendal-hnysCJrPpkc-unsplash.jpg" alt="this is an image of nature"
+                class="absolute inset-0 w-full h-full object-cover animate-slow-zoom ">
+
+            <div class="absolute inset-0 flex flex-col justify-evenly pl-10  ">
+                <div class="flex justify-between pl-15 pr-15">
+                    <div class=" flex justify-center items-center gap-2 ">
+                        <span
+                            class="inline-flex items-center justify-center w-11 h-11 rounded-full border-1 border-white bg-transparent text-xhite">
+                            <i class="fa-brands fa-pagelines" style="color:white "></i></span>
+
+                        <h1 class="text-3xl font-old text-white ">FloraDesk.</h1>
+                    </div>
+                    <button id="btn-ajout "
+                        class="border w-40 h-10 rounded-4xl mr-6 hover:bg-white-200  hover:bg-[#365947] transition"><i
+                            class="fa-solid fa-plus"></i>
+                        Add plant</button>
+                </div>
+
+                <div class=" pl-15">
+                    <p class="text-2xl w-200%">A living collection</p>
+                    <h1 class="">Every leaf, accounted for.</h1>
+                </div>
+                <div
+                    class="mr-10 flex justify-center [&>button]:w-[30%] flex gap-4 [&>button]:px-6 [&>button]:py-2 [&>button]:rounded-full [&>button]:border [&>button]:border-white [&>button]:text-white [&>button]:hover:bg-white/20">
+                    <button type="button" class="nav-btn" data-target="Dashboard"></a>Dashboard</button>
+                    <button type="button" class="nav-btn" data-target="Inventory">Inventory</button>
+                    <button type="button" class="nav-btn" data-target="Weather">Weather</button>
+                </div>
+            </div>
+        </section>
+        //section de weather
+
+        <section id="section-weather" class=" border border-black rounded-xl hidden ">
+            <img src="./image/image.weather.avif" alt="this is an image of nature"
+                class="absolute inset-0 w-full h-full object-cover animate-slow-zoom ">
+
+            <div class="absolute inset-0 flex flex-col justify-evenly pl-10  ">
+                <div class="flex justify-between pl-15 pr-15">
+                    <div class=" flex justify-center items-center gap-2 ">
+                        <span
+                            class="inline-flex items-center justify-center w-11 h-11 rounded-full border-1 border-white bg-transparent text-xhite">
+                            <i class="fa-brands fa-pagelines" style="color:white "></i></span>
+
+                        <h1 class="text-3xl font-old text-white ">FloraDesk.</h1>
+                    </div>
+                    <button id="btn-ajout"
+                        class="border w-40 h-10 rounded-4xl mr-6 hover:bg-white-200  hover:bg-[#365947] transition"><i
+                            class="fa-solid fa-plus"></i>
+                        Add plant</button>
+                </div>
+
+                <div class=" pl-15">
+                    <p class="text-2xl w-200%">In rhythm with nature</p>
+                    <h1 class="">ERead the skies. Grow with care.</h1>
+                </div>
+                <div
+                    class="  mr-10 flex justify-center [&>button]:w-[30%] flex gap-4 [&>button]:px-6 [&>button]:py-2 [&>button]:rounded-full [&>button]:border [&>button]:border-white [&>button]:text-white [&>button]:hover:bg-white/20">
+                    <button type="button" class="nav-btn" data-target="Dashboard"></a>Dashboard</button>
+                    <button type="button" class="nav-btn" data-target="Inventory">Inventory</button>
+                    <button type="button" class="nav-btn" data-target="Weather">Weather</button>
                 </div>
             </div>
         </section>
     </header>
     <main>
 
-        <section id="Dashboard" class="p-6 bg-[#FAFAF7] flex flex-col gap-10 ">
-            <!-- <div class="flex flex-wrap justify-between gap-y-4 max-w-4xl mx-auto"> -->
+        <section id="Dashboard" class="p-6 bg-[#FAFAF7] flex flex-col gap-7 ">
 
+            <div class="flex flex-wrap flex-col justify-between items-start gap-1 mb-5">
+
+                <!-- <p class="text-sm text-[#899087] mt-2">
+                    CLIMAT & CULTURES
+                </p> -->
+                <h1 class="text-3xl font-semibold text-[#26352E]">
+                    Météo agricole
+                </h1>
+                <p class="text-sm text-[#899087] mt-2">
+                    Adaptez l’entretien de vos plantes aux conditions climatiques.
+                </p>
+
+            </div>
             <div class="flex flex-wrap gap-4 w-full gap-3">
-
                 <article
                     class="flex-1 basis-[240px] flex flex-col gap-3 p-6 rounded-2xl bg-gradient-to-br from-[#11381F] to-[#194B2B] border border-white/15 text-white">
                     <span class="text-sm text-white/75">Références totales</span>
@@ -95,7 +166,7 @@
                 <article
                     class="flex-1 basis-[240px] flex flex-col gap-3 p-6 rounded-2xl bg-gradient-to-br from-[#28613A] to-[#39764A] border border-white/15 text-white">
                     <span class="text-sm text-white/75">Valeur de l'inventaire</span>
-                    <strong  id="Valeur-de-l'inventaire" class="text-3xl font-semibold">18 450 DH</strong>
+                    <strong id="Valeur-de-l'inventaire" class="text-3xl font-semibold">18 450 DH</strong>
                     <small class="text-xs text-white/60">16 285 DH suivis</small>
                 </article>
 
@@ -108,7 +179,6 @@
 
             </div>
 
-            </div>
 
             <div class="mt-6 bg-white border border-[#E5E2D9] rounded-2xl p-5">
 
@@ -190,26 +260,6 @@
                 </div>
 
             </div>
-
-        </section>
-
-        <!-- <section id="red1">
-            <div class="h-96 w-full overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2000&q=90"
-                    alt="Nature landscape" class="h-full w-full object-cover animate-slow-zoom">
-            </div>
-        </section> -->
-
-        </div>
-        </section>
-        <!-- <section id="Inventory" class="hidden"> -->
-        <!-- <div>
-                <span>CATALOGUE DES PLANTES</span>
-                <h1 class="">Gestion de l’inventaire</h1>
-                <p>Gérez, recherchez et suivez toutes les plantes de votre pépinière.</p>
-            </div> -->
-
-
         </section>
 
         <section id="Inventory" class="p-6 bg-[#FAFAF7] hidden">
@@ -244,7 +294,6 @@
                     <input type="text" id="search-input" placeholder="Rechercher une plante..."
                         class="w-full outline-none text-sm">
                 </div>
-
                 <!-- Category -->
                 <div class="flex flex-col gap-1 mb-5">
                     <label class="text-xs text-[#899087]">Catégorie</label>
@@ -270,12 +319,11 @@
                     </select>
                 </div>
 
-                <button class="text-sm text-[#899087] underline hover:text-[#294638]">
+                <button id="rest-button" class="text-sm text-[#899087] underline hover:text-[#294638]">
                     Réinitialiser
                 </button>
 
             </div>
-
             <!-- Inventory Count -->
             <div class="flex justify-between items-center mb-4 text-sm">
                 <p class="text-[#59645D]">
@@ -429,8 +477,7 @@
         </section>
 
 
-        <dialog id="dialog1"
-            class=" m-auto w-full max-w-2xl rounded-2xl p-6 shadow-xl backdrop:bg-black/60">
+        <dialog id="dialog1" class=" m-auto w-full max-w-2xl rounded-2xl p-6 shadow-xl backdrop:bg-black/60">
 
             <div class="mb-6">
                 <h2 class="text-2xl font-bold text-gray-800">Ajouter une plante</h2>
@@ -441,52 +488,75 @@
 
                 <div class="grid grid-cols-2 gap-4">
 
+
+                    <label class="block mb-2 text-sm font-medium text-gray-700 hidden ">Nom commun</label>
+                    <input id="input-Id" type="text" placeholder="Ex. Monstera" name="id-plante"
+                        class=" hidden w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+
+
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Nom commun</label>
-                        <input type="text" placeholder="Ex. Monstera"
-                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <input id="input-Name" type="text" placeholder="Ex. Monstera" name="Nom commun"
+                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500" required>
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Nom scientifique</label>
-                        <input type="text" placeholder="Ex. Monstera deliciosa"
-                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <input id="input-Name-scientifique" type="text" placeholder="Ex. Monstera deliciosa"
+                            name="Nom scientifique"
+                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500" required>
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Catégorie</label>
-                        <select class="w-full border border-gray-300 rounded-lg p-3">
+                        <select id="input-Name-Catégorie" class="w-full border border-gray-300 rounded-lg p-3"
+                            name="Catégorie">
                             <option value="">Choisir</option>
-                            <option>Plante intérieure</option>
-                            <option>Plante extérieure</option>
-                            <option>Succulente</option>
+                            <option>Aromatique</option>
+                            <option>Plante d'intérieur</option>
+                            <option>Arbre fruitier</option>
+                            <option>Plante ornementale</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Exposition</label>
-                        <select class="w-full border border-gray-300 rounded-lg p-3">
-                            <option value="">Choisir</option>
-                            <option>Ensoleillée</option>
+                        <select id="select-Name-Exposition" class="w-full border border-gray-300 rounded-lg p-3"
+                            name="Exposition">
+                            <option value="">Choisir 🌱</option>
+                            <option>Plein soleil</option>
                             <option>Mi-ombre</option>
                             <option>Ombre</option>
+                            <option>Lumière indirecte</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Quantité en stock</label>
-                        <input type="number" placeholder="0" class="w-full border border-gray-300 rounded-lg p-3">
+                        <input id="input-Quantity-En-Stock" type="number" placeholder="0"
+                            class="w-full border border-gray-300 rounded-lg p-3" name="Quantité en stock" required>
                     </div>
 
                     <div>
                         <label class="block mb-2 text-sm font-medium text-gray-700">Prix unitaire (DH)</label>
-                        <input type="number" placeholder="0.00" class="w-full border border-gray-300 rounded-lg p-3">
+                        <input id="input-Prix-Unitaire" type="number" placeholder="0.00"
+                            class="w-full border border-gray-300 rounded-lg p-3" name="Prix unitaire">
                     </div>
 
+                    <div class="col-span-1">
+                        <label class="block mb-2 text-sm font-medium text-gray-700">watering</label>
+                        <select id="select-Name-watering" class="w-full border border-gray-300 rounded-lg p-3"
+                            name="watering">
+                            <option value="">Choisir</option>
+                            <option value="Faible">Faible</option>
+                            <option value="Modéré">Modéré</option>
+                            <option value="Fréquent">Fréquent</option>
+                        </select>
+                    </div>
                     <div class="col-span-2">
                         <label class="block mb-2 text-sm font-medium text-gray-700">URL image</label>
-                        <input type="url" placeholder="https://exemple.com/image.jpg"
-                            class="w-full border border-gray-300 rounded-lg p-3">
+                        <input id="input-URL-Image" type="url" placeholder="https://exemple.com/image.jpg"
+                            class="w-full border border-gray-300 rounded-lg p-3" name="URL image">
                     </div>
 
                 </div>
@@ -498,8 +568,13 @@
                     </button>
 
                     <button type="submit" id="submit"
-                        class="px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">
+                        class="  px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">
                         Ajouter la plante
+                    </button>
+
+                    <button type="submit" id="submit-Modifier"
+                        class=" hidden  px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">
+                        Modifier la plante
                     </button>
                 </div>
 
@@ -507,18 +582,94 @@
 
         </dialog>
 
-        <section id="Weather" class="hidden">
-         </section>
 
+
+        <section id="Weather" class="hidden p-8 bg-[#FAFAF7]  ">
+
+            <div class="flex flex-wrap flex-col justify-between items-start gap-1 mb-9">
+
+                <!-- <p class="text-sm text-[#899087] mt-2">
+                    CLIMAT & CULTURES
+                </p> -->
+                <h1 class="text-3xl font-semibold text-[#26352E]">
+                    Météo agricole
+                </h1>
+                <p class="text-sm text-[#899087] mt-2">
+                    Adaptez l’entretien de vos plantes aux conditions climatiques.
+                </p>
+
+            </div>
+            <div
+                class=" flex flex-wrap gap-4 h-[120px] items-center bg-white border  border-[#E5E2D9] rounded-2xl p-2  ">
+
+                <div class=" flex flex-wrap flex-col justify-between items-start p-4 ">
+                    <p class="text-[12px] text-[#899087] mt-2"> LOCALISATION</p>
+                    <h1 class=" text-[20px] font-semibold text-[#26352E]">Consulter une ville</h1>
+                    <p class="text-[12px] text-[#899087] mt-2">Recherchez les conditions météo pour adapter vos soins.
+                    </p>
+                </div>
+                <div
+                    class=" flex-1 min-w-[100px]  h-[50px] border border-[#DCDDD6] rounded-xl px-4 py-3 flex items-center gap-3 gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-[#899087]"></i>
+                    <input id="input-rehcerche-weather" type="text" placeholder="Entre une ville ..."
+                        class=" outline-none text-sm ">
+                </div>
+                <div id="btn-rechercher-Weather"
+                    class=" bg-[#294638] border border-gray-200 rounded-2xl  ml-4 h-[50px] py-2 px-2 ">
+                    <button
+                        class="px-3 py-1 bg-[#294638]  hover:bg-[#365947] transition text-white rounded-xl">Rechercher</button>
+                </div>
+            </div>
+
+            <section id="weather-affichage-Container"
+                class="items-center relative h-90 border rounded-4xl mt-10 shrink-0 overflo  text-white ">
+
+                <img src="./image/image-weather.png" alt="image de weather"
+                    class=" absolute inset-0 w-full h-full object-cover  rounded-4xl ">
+
+                <!-- <div class="absolute inset-0 flex flex-row   justify-between  items-center pl-10 mr-10 ml-4">
+                    <div class=" flex flex-col gap-1 justify-star">
+                        <span class=" text-sm font-[#BECBB9]  text-white/75">météo en temps réel</span><br>
+                        <div  class="text-sm ">.Youssoufia ,Maroc</div>
+                        <span class="text-6xl font-bold">15°C</span>
+                        <p class="text-sm text-white/75">Partiellement nuageux</p>
+                    </div>
+
+            
+                    <div class="flex flex justify-center gap-10 ">
+                        <div class="flex flex-col justify-center gap-2 w-[255px] min-h-[140px] bg-white-1xl backdrop-blur-[8px] border border-white/10
+                     rounded-2xl p-8 text-white">
+                            <i class="fa-solid fa-wind text-xl"></i>
+
+                            <small class="text-white/70">Vitesse du vent</small>
+                            <strong class="text-xl">1 km/h</strong>
+                        </div>
+
+                        <div class="flex flex-col justify-center  gap-2 w-[255px] min-h-[140px] bg-white-1xl backdrop-blur-[8px] border border-white/10
+                     rounded-2xl p-8 text-white  ">
+                            <i class="fa-solid fa-droplet text-xl"></i>
+                            <small class="text-white/70">Précipitations</small>
+                            <strong class="text-xl">0 mm</strong>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="col-span-full flex flex-col items-center jystify-center  bg-[#F8F7F1] ">
+                    <i class="fa-solid fa-seedling text-4xl text-[#55765F]"></i>
+
+                    <h2 class=" text-xl fa-semibold mt-4"> Aucune plante trouvée</h2>
+                    <p class="text-gray-500 mt-2"> Votre inventaire est actuellement vide.</p>
+                </div>
+
+            </section>
     </main>
-
-
-    <!-- <script src="./data/plants.json"></script> -->
+    <script src="./js/storage.js"></script>
     <script src="./js/api.js"></script>
+    <script src="./js/Weather.js"></script>
     <script src="./js/state.js"></script>
     <script src="./js/render.js"></script>
     <script src="./js/main.js"></script>
     <script src="./js/validation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>
 
 </html>
