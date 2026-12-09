@@ -6,7 +6,7 @@ async function loadPlants() {
         const response = await fetch("data/plants.json");
 
         if (!response.ok) {
-            throw new Error('http error ');
+            throw new Error('http error');
         }
 
         const json = await response.json();
@@ -16,6 +16,7 @@ async function loadPlants() {
         plantsData = json.plants
 
         dispalyDashbord()
+        displayTableau()
         // ReferencesTotales.textContent=`${plantsData.length}`
         // affichage(plantsData);
         // console.log(plantsData)

@@ -141,10 +141,10 @@
                     CLIMAT & CULTURES
                 </p> -->
                 <h1 class="text-3xl font-semibold text-[#26352E]">
-                    Météo agricole
+                    Welcome back, grower.
                 </h1>
                 <p class="text-sm text-[#899087] mt-2">
-                    Adaptez l’entretien de vos plantes aux conditions climatiques.
+                    A little perspective on everything you’re nurturing.
                 </p>
 
             </div>
@@ -187,11 +187,11 @@
                         <p class="text-[10px] tracking-widest text-[#899087]">ACTIVITÉ RÉCENTE</p>
                         <h2 class="text-lg font-semibold text-[#26352E] mt-1">Inventaire récent</h2>
                     </div>
-                    <button class="text-xs text-[#59645D]">Tout afficher ›</button>
+                    <!-- <button class="text-xs text-[#59645D]">Tout afficher ›</button> -->
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left min-w-[650px]">
+                    <table  id="tableu-Dafichage-plants"class="w-full text-left min-w-[650px]">
                         <thead class="bg-[#F7F7F3] text-[10px] text-[#899087]">
                             <tr>
                                 <th class="p-3">PLANTE</th>
@@ -203,7 +203,7 @@
                             </tr>
                         </thead>
 
-                        <tbody class="text-xs text-[#59645D] divide-y divide-[#EAEAE5]">
+                        <tbody id="Affichage-Donner-Plants" class="text-xs text-[#59645D] divide-y divide-[#EAEAE5]">
                             <tr>
                                 <td class="p-3">
                                     <strong class="text-[#29372F]">Menthe Verte</strong>
@@ -480,7 +480,7 @@
         <dialog id="dialog1" class=" m-auto w-full max-w-2xl rounded-2xl p-6 shadow-xl backdrop:bg-black/60">
 
             <div class="mb-6">
-                <h2 class="text-2xl font-bold text-gray-800">Ajouter une plante</h2>
+                <h2 class="text-2xl font-bold text-gray-800">Une plante</h2>
                 <p class="text-gray-500 mt-2">Renseignez les informations de la nouvelle plante.</p>
             </div>
 
