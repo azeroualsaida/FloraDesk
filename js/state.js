@@ -67,46 +67,6 @@ navButton.forEach((btn) => {
     });
 });
 
-// formulaire 
-
-btnAjoute.addEventListener("click", () => {
-    // console.log(btnAjoute.id)
-    btnsubmit.classList.remove("hidden");
-    submitModifier.classList.add("hidden");
-    formPlante.reset()
-    dialog.showModal();
-});
-
-btnFermer.addEventListener("click", () => {
-    dialog.close();
-});
-
-
-formPlante.addEventListener("submit", (event) => {
-
-    event.preventDefault();
-
-    // ajouterPlant(formPlante.value);
-    if (!valifdationTotal()) {
-       
-        return
-    }
-    ajouterPlant()
-    dialog.close();
-    // alert("Plante ajoutée !");
-    // swal.fire("Plante ajoutée !")
-
-    Swal.fire({
-        title: 'Plante ajoutée !',
-        text: 'Votre nouvelle plante a été enregistrée avec succès.',
-        icon: 'success',
-        confirmButtonText: 'Super !',
-        confirmButtonColor: '#28a745', // Loun khder dyal l-plantes
-        timer: 2000, // Kat-tsedd rasha men b3d 3 secondes (optionnel)
-        timerProgressBar: true
-    });
-    formPlante.reset();
-});
 
 async function dispalyDashbord() {
     ReferencesTotales.textContent = `${plantsData.length}`
@@ -487,6 +447,49 @@ function DeletPlant(id) {
     dispalyDashbord();
     setPlantsLs();
 }
+ 
+
+// formulaire 
+
+btnAjoute.addEventListener("click", () => {
+    // console.log(btnAjoute.id)
+    btnsubmit.classList.remove("hidden");
+    submitModifier.classList.add("hidden");
+    formPlante.reset()
+    dialog.showModal();
+});
+
+btnFermer.addEventListener("click", () => {
+    dialog.close();
+});
+
+
+formPlante.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    // ajouterPlant(formPlante.value);
+    if (!valifdationTotal()) {
+       
+        return
+    }
+    ajouterPlant()
+    dialog.close();
+    // alert("Plante ajoutée !");
+    // swal.fire("Plante ajoutée !")
+
+    Swal.fire({
+        title: 'Plante ajoutée !',
+        text: 'Votre nouvelle plante a été enregistrée avec succès.',
+        icon: 'success',
+        confirmButtonText: 'Super !',
+        confirmButtonColor: '#28a745', // Loun khder dyal l-plantes
+        timer: 2000, // Kat-tsedd rasha men b3d 3 secondes (optionnel)
+        timerProgressBar: true
+    });
+    formPlante.reset();
+});
+
 
 function ajouterPlant() {
 
