@@ -49,7 +49,6 @@ let currentId = 0;
 const nameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
 const priceRegex = /^\d+(\.\d{1,2})?$/;
 const scientificNameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,80}$/;
-const commonNameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
 
 
 navButton.forEach((btn) => {
@@ -68,7 +67,7 @@ navButton.forEach((btn) => {
 });
 
 
-async function dispalyDashbord() {
+ function dispalyDashbord() {
     ReferencesTotales.textContent = `${plantsData.length}`
     let stock = plantsData.reduce((a, b) => a + Number(b.quantity), 0)
 
@@ -94,9 +93,9 @@ async function dispalyDashbord() {
 const tableuADafichagePlants = document.getElementById("tableu-Dafichage-plants"); 
 const AffichageDonner = document.getElementById("Affichage-Donner-Plants");
 
- async function displayTableau() {
-      console.log(plantsData)
-    AffichageDonner.innerHTML = "";
+function displayTableau() {
+
+     AffichageDonner.innerHTML = "";
    plantsData.forEach((plant) => {
 
 
@@ -117,7 +116,6 @@ const AffichageDonner = document.getElementById("Affichage-Donner-Plants");
                             </tr>
     `
    });
-//    tableuADafichagePlants.innerHTML = AffichageDonner.innerHTML
 }
 
 displayTableau(plantsData)
@@ -197,14 +195,9 @@ function renderInventory(plantsData) {
                     `
     });
     plantsContainer.innerHTML = Template;
-
-    plantsData.forEach(plant => {
-        creationDeButton(plant);
-
-    });
 };
 
-renderInventory(plantsData);
+// renderInventory(plantsData);
 
 
 searchInput.addEventListener("input", () => {
@@ -531,12 +524,14 @@ function regexValid(regex, element) {
 }
 function valifdationTotal() {
     let validation = [
-        regexValid(priceRegex, inputPrixUnitaire),
+        // regexValid(priceRegex, inputPrixUnitaire),
         regexValid(nameRegex, inputName),
         regexValid(scientificNameRegex, inputNameScientifique),
     ]
     let result = validation.every(v => v)
+    console.log(result)
     return result;
+    
 
 }
 

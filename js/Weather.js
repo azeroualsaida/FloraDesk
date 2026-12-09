@@ -24,7 +24,7 @@ btnRechercherWeather.addEventListener("click", () => {
 
 function displayWeather(data, city) {
 
-
+ 
     weatherAffichageContainer.querySelector(".weather-result")?.remove();
 
     

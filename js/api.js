@@ -51,12 +51,15 @@ async function getCoordination() {
             throw new error("htttp error")
         }
         const json = await response.json();
+         
         console.log(json.results);
+        
         if(json.results){
             const { latitude, longitude } =json.results[0]
             console.log(longitude, latitude )
             return { latitude ,longitude}
         }
+        
         console.log(city)
 
     }catch(error){
@@ -64,6 +67,7 @@ async function getCoordination() {
         console.error("error",error);
 
          weatherAffichageContainer.innerHTML = `
+
             <div class="col-span-full flex flex-col items-center justify-center rounded-2xl p-12 text-center bg-[#F8F7F1]">
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-[#C87962]"></i>
                 <h2 class="text-xl font-semibold mt-4">Erreur de chargement</h2>
@@ -72,7 +76,7 @@ async function getCoordination() {
                 </p>
             </div>
         `;
-    }
+    };
 }
 
 const WEATHER_API ="https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m"
