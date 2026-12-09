@@ -7,6 +7,8 @@ function getPlantesLs (){
 }
 
 function setPlantsLs (){
-    localStorage.setItem('plantsData',JSON.stringify(plantsData))
+    localStorage.setItem('plantsData',JSON.stringify(plantsData));
+    // console.log( localStorage.setItem('plantsData',JSON.stringify(plantsData)))
 }
+
 

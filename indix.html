@@ -137,14 +137,11 @@
 
             <div class="flex flex-wrap flex-col justify-between items-start gap-1 mb-5">
 
-                <!-- <p class="text-sm text-[#899087] mt-2">
-                    CLIMAT & CULTURES
-                </p> -->
                 <h1 class="text-3xl font-semibold text-[#26352E]">
-                    Météo agricole
+                    Welcome back, grower.
                 </h1>
                 <p class="text-sm text-[#899087] mt-2">
-                    Adaptez l’entretien de vos plantes aux conditions climatiques.
+                    A little perspective on everything you’re nurturing.
                 </p>
 
             </div>
@@ -179,7 +176,6 @@
 
             </div>
 
-
             <div class="mt-6 bg-white border border-[#E5E2D9] rounded-2xl p-5">
 
                 <div class="flex justify-between items-center mb-5">
@@ -187,11 +183,11 @@
                         <p class="text-[10px] tracking-widest text-[#899087]">ACTIVITÉ RÉCENTE</p>
                         <h2 class="text-lg font-semibold text-[#26352E] mt-1">Inventaire récent</h2>
                     </div>
-                    <button class="text-xs text-[#59645D]">Tout afficher ›</button>
+                    <!-- <button class="text-xs text-[#59645D]">Tout afficher ›</button> -->
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left min-w-[650px]">
+                    <table  id="tableu-Dafichage-plants"class="w-full text-left min-w-[650px]">
                         <thead class="bg-[#F7F7F3] text-[10px] text-[#899087]">
                             <tr>
                                 <th class="p-3">PLANTE</th>
@@ -203,8 +199,9 @@
                             </tr>
                         </thead>
 
-                        <tbody class="text-xs text-[#59645D] divide-y divide-[#EAEAE5]">
-                            <tr>
+                        <tbody id="Affichage-Donner-Plants" class="text-xs text-[#59645D] divide-y divide-[#EAEAE5]">
+                            
+                            <!-- <tr>
                                 <td class="p-3">
                                     <strong class="text-[#29372F]">Menthe Verte</strong>
                                     <p class="text-[10px] text-[#999B93]">Mentha spicata</p>
@@ -255,10 +252,9 @@
                                         stock</span></td>
                                 <td class="p-3"><button>Voir ›</button></td>
                             </tr>
-                        </tbody>
+                        </tbody> -->
                     </table>
                 </div>
-
             </div>
         </section>
 
@@ -312,10 +308,6 @@
                     <label class="text-xs text-[#899087]">Trier par</label>
                     <select id="filter-by-all" class="border border-[#DCDDD6] rounded-xl px-4 py-3
                            text-sm outline-none">
-                        <!-- <option value="1">Nom A-Z</option>
-                        <option value="2">Nom Z-A</option>
-                        <option value="3">Prix croissant</option>
-                        <option value="4">Prix décroissant</option> -->
                     </select>
                 </div>
 
@@ -384,103 +376,14 @@
                     </div>
                 </article>
 
-                <!-- Basilic -->
-                <article class="bg-white rounded-2xl border border-[#E5E2D9]
-                        overflow-hidden">
-                    <div class="relative h-52">
-                        <img src="https://images.unsplash.com/photo-1618375561689-334e6f3c5a1c?auto=format&fit=crop&w=800&q=80"
-                            class="w-full h-full object-cover" alt="Basilic">
-
-                        <span class="absolute top-3 left-3 bg-[#EDF3EC] text-[#55765F]
-                             px-3 py-1 rounded-full text-xs">
-                            ● En stock
-                        </span>
-                    </div>
-
-                    <div class="p-5">
-                        <span class="bg-[#EDF3EC] text-[#55765F] text-xs px-2 py-1 rounded">
-                            Aromatique
-                        </span>
-
-                        <h2 class="text-lg font-semibold text-[#29372F] mt-3">
-                            Basilic
-                        </h2>
-                        <p class="text-xs text-[#899087]">Ocimum basilicum</p>
-
-                        <div class="grid grid-cols-2 border-y border-[#EAEAE5] py-4 mt-4">
-                            <div>
-                                <p class="text-xs text-[#899087]">En stock</p>
-                                <p class="text-lg font-medium">
-                                    36 <span class="text-xs">unités</span>
-                                </p>
-                            </div>
-
-                            <div class="border-l pl-4">
-                                <p class="text-xs text-[#899087]">Prix unitaire</p>
-                                <p class="text-lg font-medium">24 <span class="text-xs">DH</span></p>
-                            </div>
-                        </div>
-
-                        <button class="w-full mt-4 text-sm text-[#59645D]
-                               hover:text-[#294638]">
-                            <i class="fa-solid fa-pen mr-2"></i>
-                            Modifier la plante
-                        </button>
-                    </div>
-                </article>
-
-                <!-- Citronnier -->
-                <article class="bg-white rounded-2xl border border-[#E5E2D9]
-                        overflow-hidden">
-                    <div class="relative h-52">
-                        <img src="https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=800&q=80"
-                            class="w-full h-full object-cover" alt="Citronnier">
-
-                        <span class="absolute top-3 left-3 bg-[#F8EAE4] text-[#A65D43]
-                             px-3 py-1 rounded-full text-xs">
-                            ● Stock critique
-                        </span>
-                    </div>
-
-                    <div class="p-5">
-                        <span class="bg-[#EDF3EC] text-[#55765F] text-xs px-2 py-1 rounded">
-                            Arbre fruitier
-                        </span>
-
-                        <h2 class="text-lg font-semibold text-[#29372F] mt-3">
-                            Citronnier
-                        </h2>
-                        <p class="text-xs text-[#899087]">Citrus limon</p>
-
-                        <div class="grid grid-cols-2 border-y border-[#EAEAE5] py-4 mt-4">
-                            <div>
-                                <p class="text-xs text-[#899087]">En stock</p>
-                                <p class="text-lg font-medium text-[#A65D43]">
-                                    3 <span class="text-xs">unités</span>
-                                </p>
-                            </div>
-
-                            <div class="border-l pl-4">
-                                <p class="text-xs text-[#899087]">Prix unitaire</p>
-                                <p class="text-lg font-medium">320 <span class="text-xs">DH</span></p>
-                            </div>
-                        </div>
-
-                        <button class="w-full mt-4 text-sm text-[#59645D]
-                               hover:text-[#294638]" id="btn-modifier">
-                            <i class="fa-solid fa-pen mr-2"></i>
-                            Modifier la plante
-                        </button>
-                    </div>
-                </article>
             </div>
         </section>
 
 
-        <dialog id="dialog1" class=" m-auto w-full max-w-2xl rounded-2xl p-6 shadow-xl backdrop:bg-black/60">
+        <dialog id="dialog1" class="m-auto w-full max-w-2xl rounded-2xl p-6 shadow-xl backdrop:bg-black/60">
 
             <div class="mb-6">
-                <h2 class="text-2xl font-bold text-gray-800">Ajouter une plante</h2>
+                <h2 class="text-2xl font-bold text-gray-800">Une plante</h2>
                 <p class="text-gray-500 mt-2">Renseignez les informations de la nouvelle plante.</p>
             </div>
 
@@ -568,7 +471,7 @@
                     </button>
 
                     <button type="submit" id="submit"
-                        class="  px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">
+                        class=" px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">
                         Ajouter la plante
                     </button>
 
@@ -666,9 +569,6 @@
     <script src="./js/api.js"></script>
     <script src="./js/Weather.js"></script>
     <script src="./js/state.js"></script>
-    <script src="./js/render.js"></script>
-    <script src="./js/main.js"></script>
-    <script src="./js/validation.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>
 

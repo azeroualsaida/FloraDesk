@@ -49,7 +49,6 @@ let currentId = 0;
 const nameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
 const priceRegex = /^\d+(\.\d{1,2})?$/;
 const scientificNameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,80}$/;
-const commonNameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
 
 
 navButton.forEach((btn) => {
@@ -67,48 +66,8 @@ navButton.forEach((btn) => {
     });
 });
 
-// formulaire 
 
-btnAjoute.addEventListener("click", () => {
-    // console.log(btnAjoute.id)
-    btnsubmit.classList.remove("hidden");
-    submitModifier.classList.add("hidden");
-    formPlante.reset()
-    dialog.showModal();
-});
-
-btnFermer.addEventListener("click", () => {
-    dialog.close();
-});
-
-
-formPlante.addEventListener("submit", (event) => {
-
-    event.preventDefault();
-
-    // ajouterPlant(formPlante.value);
-    if (!valifdationTotal()) {
-       
-        return
-    }
-    ajouterPlant()
-    dialog.close();
-    // alert("Plante ajoutée !");
-    // swal.fire("Plante ajoutée !")
-
-    Swal.fire({
-        title: 'Plante ajoutée !',
-        text: 'Votre nouvelle plante a été enregistrée avec succès.',
-        icon: 'success',
-        confirmButtonText: 'Super !',
-        confirmButtonColor: '#28a745', // Loun khder dyal l-plantes
-        timer: 2000, // Kat-tsedd rasha men b3d 3 secondes (optionnel)
-        timerProgressBar: true
-    });
-    formPlante.reset();
-});
-
-async function dispalyDashbord() {
+ function dispalyDashbord() {
     ReferencesTotales.textContent = `${plantsData.length}`
     let stock = plantsData.reduce((a, b) => a + Number(b.quantity), 0)
 
@@ -131,6 +90,36 @@ async function dispalyDashbord() {
 
 }
 
+const tableuADafichagePlants = document.getElementById("tableu-Dafichage-plants"); 
+const AffichageDonner = document.getElementById("Affichage-Donner-Plants");
+
+function displayTableau() {
+
+     AffichageDonner.innerHTML = "";
+   plantsData.forEach((plant) => {
+
+
+    AffichageDonner.innerHTML +=`
+       <tr>
+                                <td class="p-3">
+                                    <strong class="text-[#29372F]">${plant.name}</strong>
+                                    <p class="text-[10px] text-[#999B93]">${plant.scientificName}</p>
+                                </td>
+                                <td class="p-3">${plant.category}</td>
+                                <td class="p-3">${plant.quantity}</td>
+                                <td class="p-3">${plant.price} DH</td>
+                                <td class="p-3"><span class="bg-[#EDF3EC] text-[#55765F] rounded-full px-3 py-1">${plant.quantity <= 0
+                               ?  "● n'est pas en stock "
+                               :   "● En stock"}
+                               </span></td>
+                                <td class="p-3"><button> ›</button></td>
+                            </tr>
+    `
+   });
+}
+
+displayTableau(plantsData)
+
 function renderInventory(plantsData) {
 
     plantsContainer.innerHTML = "";
@@ -151,7 +140,6 @@ function renderInventory(plantsData) {
         return;
     };
     plantsData.forEach((plant) => {
-
 
         Template += `
 
@@ -207,14 +195,9 @@ function renderInventory(plantsData) {
                     `
     });
     plantsContainer.innerHTML = Template;
-
-    plantsData.forEach(plant => {
-        creationDeButton(plant);
-
-    });
 };
 
-renderInventory(plantsData);
+// renderInventory(plantsData);
 
 
 searchInput.addEventListener("input", () => {
@@ -271,10 +254,6 @@ function displayCategories() {
     option5.textContent = "Plante ornementale"
     plantsFilter.appendChild(option5);
 
-    // const option6 = document.createElement("option")
-    // option6.value = "Plante ";
-    // option6.textContent = "Plante ornementale"
-    // plantsFilter.appendChild(option5);
 }
 
 plantsFilter.addEventListener("change", () => {
@@ -437,6 +416,7 @@ plantsContainer.addEventListener("click", (event) => {
         modifierPlant(currentId)
 
         Swal.fire({
+
             title: 'Plante modifiée !',
             text: 'Les informations de la plante ont été mises à jour.',
             icon: 'success',
@@ -460,6 +440,49 @@ function DeletPlant(id) {
     dispalyDashbord();
     setPlantsLs();
 }
+ 
+
+// formulaire 
+
+btnAjoute.addEventListener("click", () => {
+    // console.log(btnAjoute.id)
+    btnsubmit.classList.remove("hidden");
+    submitModifier.classList.add("hidden");
+    formPlante.reset()
+    dialog.showModal();
+});
+
+btnFermer.addEventListener("click", () => {
+    dialog.close();
+});
+
+
+formPlante.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    // ajouterPlant(formPlante.value);
+    if (!valifdationTotal()) {
+       
+        return
+    }
+    ajouterPlant()
+    dialog.close();
+    // alert("Plante ajoutée !");
+    // swal.fire("Plante ajoutée !")
+
+    Swal.fire({
+        title: 'Plante ajoutée !',
+        text: 'Votre nouvelle plante a été enregistrée avec succès.',
+        icon: 'success',
+        confirmButtonText: 'Super !',
+        confirmButtonColor: '#28a745', // Loun khder dyal l-plantes
+        timer: 2000, // Kat-tsedd rasha men b3d 3 secondes (optionnel)
+        timerProgressBar: true
+    });
+    formPlante.reset();
+});
+
 
 function ajouterPlant() {
 
@@ -494,41 +517,41 @@ function ajouterPlant() {
 }
 
 
-// function regexValid(regex, element) {
-//     let valid = regex.test(element.value)
-//     element.classList.toggle("border-red-500", !valid)
-//     return valid;
-// }
-// function valifdationTotal() {
-//     let validation = [
-//         regexValid(priceRegex, inputPrixUnitaire),
-//         regexValid(nameRegex, inputName),
-//         regexValid(scientificNameRegex, inputNameScientifique),
-//     ]
-//     let result = validation.every(v => v)
-//     return result;
-
-// }
-
-function regexvalidation(regex, element ){
-    let valider = regex.text(element.value)
-    element.classList.toggle("border-red-500" ,!valider)
-    console.log(valider)
-    return valider
+function regexValid(regex, element) {
+    let valid = regex.test(element.value)
+    element.classList.toggle("border-red-500", !valid)
+    return valid;
 }
-function validationRegextionTotal(){
-    let tabValidation = [
-        regexvalidation(, element )
-        regexvalidation(regex, element )
-        regexvalidation(regex, element )
+function valifdationTotal() {
+    let validation = [
+        // regexValid(priceRegex, inputPrixUnitaire),
+        regexValid(nameRegex, inputName),
+        regexValid(scientificNameRegex, inputNameScientifique),
     ]
+    let result = validation.every(v => v)
+    console.log(result)
+    return result;
+    
+
 }
+
+// function regexvalidation(regex, element ){
+//     let valider = regex.text(element.value)
+//     element.classList.toggle("border-red-500" ,!valider)
+//     console.log(valider)
+//     return valider
+// }
+    // function validationRegextionTotal(){
+    //     let tabValidation = [
+    //         regexvalidation(, element )
+    //         regexvalidation(regex, element )
+    //         regexvalidation(regex, element )
+    //     ]
+    // }
 
 
 
 submitModifier.addEventListener("click", () => {
-    // console.log(submitModifier.value);
-
 
     plantsData.forEach((plant) => {
 
@@ -551,7 +574,6 @@ submitModifier.addEventListener("click", () => {
 });
 
 function modifierPlant(id) {
-
 
     let plant = plantsData.find((item) => item.id == id)
     console.log(plant);
