@@ -3,18 +3,12 @@ const inputRehcercheWeather = document.getElementById("input-rehcerche-weather")
 const weatherAffichageContainer = document.getElementById("weather-affichage-Container");
 
 
-//  data.current.temperature_2m
-// data.current.wind_speed_10m
-// data.current.precipitation
-// data.current.weather_code 
 
 
 
 btnRechercherWeather.addEventListener("click", () => {
 
-    // getCoordination(inputRehcercheWeather.value)
-    // console.log(inputRehcercheWeather.value);
-    // displayWeather();
+    
       getCoordination(inputRehcercheWeather.value).then((coordinates) => {
 
         return getLongitudeLatitude(coordinates);
